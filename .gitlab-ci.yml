@@ -1,0 +1,3 @@
+# .gitlab-ci.yml at repo root
+include:
+  - local: 'src/.gitlab-ci.yml'
