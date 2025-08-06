@@ -12,6 +12,8 @@ stages:
 
 build1:
   stage: build
+  tags:
+  - shell
   script:
     - echo "build stage"
     - cd src
@@ -24,6 +26,8 @@ build1:
 
 test1:
   stage: test
+  tags:
+  - shell
   script:
     - echo "lint test"
     - cd src
@@ -31,6 +35,8 @@ test1:
 
 test2:
   stage: test
+  tags:
+  - shell
   script:
     - echo "unit test"
     - cd src
@@ -38,6 +44,8 @@ test2:
 
 deploy1:
   stage: deploy
+  tags:
+  - shell
   script:
     - echo "Do your deploy here"
   environment: production
