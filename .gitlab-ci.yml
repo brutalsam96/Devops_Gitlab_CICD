@@ -6,8 +6,9 @@ after_script:
   - echo "After script section"
 
 stages:
-    - build
-    - test
+  - build
+  - test
+  - deploy
 
 build1:
   stage: build
