@@ -14,27 +14,37 @@ image: busybox:latest
 
 before_script:
   - echo "Before script section"
+  - set -euo pipefail
 
 after_script:
   - echo "After script section"
+
+stages:
+    - build
+    - test
 
 build1:
   stage: build
   script:
     - echo "build stage"
-    - make all
+    - make main
+  artifacts:
+    paths:
+      - build/*
+    expire_in: 30 days
+    when: on_success
 
 test1:
   stage: test
   script:
-    - echo "Do a test here"
-    - echo "For example run a test suite"
+    - echo "lint test"
+    - clang-format --style=Google -n -Werror main.c
 
 test2:
   stage: test
   script:
-    - echo "Do another parallel test here"
-    - echo "For example run a lint test"
+    - echo "unit test"
+    - make test
 
 deploy1:
   stage: deploy
