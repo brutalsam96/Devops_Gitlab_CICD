@@ -47,6 +47,7 @@ deploy1:
   tags:
   - shell
   script:
+      - set -x
       - cd src
       - bash prod.sh
   when: manual
