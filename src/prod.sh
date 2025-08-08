@@ -7,6 +7,15 @@ SRC_FILE="build/DO"
 TMP_PATH="/tmp"
 DEST_PATH="/usr/local/bin"
 DEST_FILE="$DEST_PATH/DO"
+:
+
+echo "Current user: $(whoami)"
+echo "HOME directory: $HOME"
+echo "Current working directory: $(pwd)"
+echo "SSH directory contents:"
+ls -la ~/.ssh/ 2>/dev/null || echo "No .ssh directory found"
+echo "Checking /var/lib/gitlab-runner/.ssh:"
+ls -la /var/lib/gitlab-runner/.ssh/ 2>/dev/null || echo "No gitlab-runner .ssh directory found"
 
 mkdir -p ~/.ssh
 ssh-keyscan -H "$PROD_HOST" >> ~/.ssh/known_hosts 2>/dev/null
