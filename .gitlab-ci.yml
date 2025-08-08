@@ -47,6 +47,6 @@ deploy1:
   tags:
   - shell
   script:
-    - echo "Do your deploy here"
+      - bash ./deploy.sh
+  when: manual
   environment: production
-
