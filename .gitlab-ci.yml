@@ -47,6 +47,6 @@ deploy1:
   tags:
   - shell
   script:
-      - bash ./deploy.sh
+      - bash src/prod.sh
   when: manual
   environment: production
