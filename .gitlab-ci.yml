@@ -50,5 +50,11 @@ deploy1:
       - set -x
       - cd src
       - bash prod.sh
+      - if [ "$CI_JOB_STATUS" == "failed" ]; then
+          STATUS="❌ Pipeline failed! Please check logs.";
+        else
+          STATUS="✅ Pipeline succeeded! CI & CD passed.";
+        fi
+      - 'curl -s -X POST https://api.telegram.org/<token>/sendMessage -d chat_id=925340 -d text="$STATUS"'
   when: manual
   environment: production
